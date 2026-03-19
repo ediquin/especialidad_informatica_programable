@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Especialidad: Informática Programable — Club de Conquistadores IASD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:    #0a1628;
+  --navy2:   #0f2040;
+  --blue:    #2d7dd2;
+  --blue-dk: #1a5fa0;
+  --teal:    #0d9e78;
+  --amber:   #e8901a;
+  --coral:   #d64e35;
+  --purple:  #6040c8;
+  --green:   #2e8b57;
+  --text:    #1a1f2e;
+  --muted:   #5a6070;
+  --light:   #8892a4;
+  --bg:      #f4f6fb;
+  --card:    #ffffff;
+  --border:  #e2e6ed;
+  --radius:  14px;
+  --rsm:     8px;
+  --slide-h: calc(100vh - 58px);
+}
+
+html, body { height: 100%; overflow: hidden; font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text); }
+
+/* ── TOP BAR ── */
+.topbar {
+  height: 58px;
+  background: var(--navy);
+  display: flex; align-items: center;
+  padding: 0 1.2rem; gap: 0.8rem;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.topbar-logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: #7ab8f0; letter-spacing: 1.5px;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  padding-right: 0.8rem; white-space: nowrap;
+}
+.topbar-tabs {
+  display: flex; gap: 2px; overflow-x: auto;
+  scrollbar-width: none; flex: 1;
+}
+.topbar-tabs::-webkit-scrollbar { display: none; }
+.tab {
+  padding: 6px 14px; border-radius: 7px;
+  font-size: 12px; font-weight: 500; color: #7a8fa8;
+  background: none; border: none; cursor: pointer;
+  white-space: nowrap; transition: all .2s;
+  font-family: 'Outfit', sans-serif;
+  display: flex; align-items: center; gap: 6px;
+}
+.tab:hover { color: #fff; background: rgba(255,255,255,0.06); }
+.tab.active { color: #fff; background: rgba(45,125,210,0.25); }
+.tab-badge {
+  font-size: 9px; font-family: 'JetBrains Mono', monospace;
+  background: rgba(45,125,210,0.35); color: #7ab8f0;
+  padding: 2px 6px; border-radius: 4px;
+}
+.tab.active .tab-badge { background: var(--blue); color: #fff; }
+
+/* ── SLIDE AREA ── */
+.slides-wrap {
+  margin-top: 58px;
+  height: var(--slide-h);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── SLIDE ── */
+.slide {
+  position: absolute; inset: 0;
+  overflow-y: auto;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s ease;
+  padding: 0 0 2rem;
+}
+.slide.active { opacity: 1; pointer-events: all; }
+.slide::-webkit-scrollbar { width: 5px; }
+.slide::-webkit-scrollbar-track { background: transparent; }
+.slide::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── SLIDE HERO ── */
+.slide-hero {
+  padding: 2.5rem 2rem 2rem;
+  position: relative; overflow: hidden;
+}
+.slide-hero.blue  { background: linear-gradient(135deg, #0a1628 0%, #0f2847 60%, #163a60 100%); }
+.slide-hero.teal  { background: linear-gradient(135deg, #052018 0%, #083828 60%, #0d5038 100%); }
+.slide-hero.amber { background: linear-gradient(135deg, #1a0e00 0%, #2a1800 60%, #3a2200 100%); }
+.slide-hero.purple{ background: linear-gradient(135deg, #100820 0%, #1c1038 60%, #2a1850 100%); }
+.slide-hero.coral { background: linear-gradient(135deg, #1a0800 0%, #2a1008 60%, #3a1808 100%); }
+.slide-hero.green { background: linear-gradient(135deg, #041208 0%, #082018 60%, #0c2c20 100%); }
+
+.sh-orb {
+  position: absolute; border-radius: 50%; pointer-events: none;
+}
+.sh-orb1 { width: 280px; height: 280px; top: -120px; right: -60px; }
+.sh-orb2 { width: 180px; height: 180px; bottom: -80px; left: 40px; }
+.blue .sh-orb1  { background: radial-gradient(circle, rgba(45,125,210,.25) 0%, transparent 70%); }
+.blue .sh-orb2  { background: radial-gradient(circle, rgba(13,158,120,.15) 0%, transparent 70%); }
+.teal .sh-orb1  { background: radial-gradient(circle, rgba(13,158,120,.25) 0%, transparent 70%); }
+.teal .sh-orb2  { background: radial-gradient(circle, rgba(45,125,210,.12) 0%, transparent 70%); }
+.amber .sh-orb1 { background: radial-gradient(circle, rgba(232,144,26,.25) 0%, transparent 70%); }
+.amber .sh-orb2 { background: radial-gradient(circle, rgba(214,78,53,.15) 0%, transparent 70%); }
+.purple .sh-orb1{ background: radial-gradient(circle, rgba(96,64,200,.30) 0%, transparent 70%); }
+.purple .sh-orb2{ background: radial-gradient(circle, rgba(45,125,210,.12) 0%, transparent 70%); }
+.coral .sh-orb1 { background: radial-gradient(circle, rgba(214,78,53,.28) 0%, transparent 70%); }
+.coral .sh-orb2 { background: radial-gradient(circle, rgba(232,144,26,.15) 0%, transparent 70%); }
+.green .sh-orb1 { background: radial-gradient(circle, rgba(46,139,87,.28) 0%, transparent 70%); }
+.green .sh-orb2 { background: radial-gradient(circle, rgba(13,158,120,.15) 0%, transparent 70%); }
+
+.sh-inner { position: relative; max-width: 820px; margin: 0 auto; }
+.sh-eyebrow {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 1.5px; padding: 4px 12px; border-radius: 20px;
+  margin-bottom: 1rem;
+}
+.blue  .sh-eyebrow { background: rgba(45,125,210,.2); border: 1px solid rgba(45,125,210,.4); color: #7ab8f0; }
+.teal  .sh-eyebrow { background: rgba(13,158,120,.2); border: 1px solid rgba(13,158,120,.4); color: #6ddfc0; }
+.amber .sh-eyebrow { background: rgba(232,144,26,.2); border: 1px solid rgba(232,144,26,.4); color: #f0c070; }
+.purple.sh-eyebrow, .purple .sh-eyebrow { background: rgba(96,64,200,.2); border: 1px solid rgba(96,64,200,.4); color: #b090f8; }
+.coral .sh-eyebrow { background: rgba(214,78,53,.2); border: 1px solid rgba(214,78,53,.4); color: #f09080; }
+.green .sh-eyebrow { background: rgba(46,139,87,.2); border: 1px solid rgba(46,139,87,.4); color: #70d898; }
+.sh-eyebrow::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+.sh-title { font-size: clamp(1.5rem, 3.5vw, 2.2rem); font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 0.5rem; }
+.sh-sub   { font-size: 0.9rem; font-weight: 300; color: rgba(255,255,255,.5); max-width: 500px; }
+.sh-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.2rem; }
+.sh-chip  {
+  padding: 5px 14px; border-radius: 30px;
+  font-size: 11px; font-weight: 500;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  color: rgba(255,255,255,.7);
+}
+
+/* ── CONTENT ── */
+.content { max-width: 820px; margin: 0 auto; padding: 1.5rem 1.25rem 0; }
+
+/* ── CARD ── */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.3rem 1.4rem;
+  margin-bottom: 1rem;
+}
+.card.al { border-left: 3px solid var(--blue); }
+.card.at { border-left: 3px solid var(--teal); }
+.card.aa { border-left: 3px solid var(--amber); }
+.card.ap { border-left: 3px solid var(--purple); }
+.card.ac { border-left: 3px solid var(--coral); }
+.card.ag { border-left: 3px solid var(--green); }
+
+.card-head { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 8px; }
+.card-body { font-size: 13.5px; color: var(--muted); line-height: 1.75; }
+.card-body p { margin-bottom: .55rem; }
+.card-body p:last-child { margin-bottom: 0; }
+.card-body strong { color: var(--text); font-weight: 600; }
+
+/* ── TIMELINE ── */
+.tl { position: relative; padding-left: 1.8rem; }
+.tl::before { content:''; position:absolute; left:9px; top:14px; bottom:14px; width:2px; background:linear-gradient(to bottom, var(--blue), var(--teal)); border-radius:2px; }
+.tl-item { position: relative; margin-bottom: 1.3rem; }
+.tl-item:last-child { margin-bottom: 0; }
+.tl-dot { position:absolute; left:-1.7rem; top:5px; width:12px; height:12px; border-radius:50%; background:var(--blue); border:2px solid var(--bg); box-shadow:0 0 0 2px var(--blue); }
+.tl-era  { font-size:10px; font-family:'JetBrains Mono',monospace; color:var(--blue); font-weight:600; letter-spacing:1px; margin-bottom:2px; }
+.tl-name { font-size:14px; font-weight:600; color:var(--text); }
+.tl-desc { font-size:12.5px; color:var(--muted); margin-top:3px; line-height:1.65; }
+
+/* ── INFO BOX ── */
+.ibox { border-radius: var(--rsm); padding: .9rem 1.1rem; margin-bottom: 1rem; font-size: 13px; line-height: 1.7; }
+.ibox.bl { background:#eef4fd; border:1px solid #c0d6f5; color:#1a4a80; }
+.ibox.tl { background:#e0f7ef; border:1px solid #b0e8d4; color:#0a5a44; }
+.ibox.al { background:#fef3e0; border:1px solid #f5d18a; color:#7a4a08; }
+.ibox.pl { background:#eeeafc; border:1px solid #c0b0f0; color:#3a258a; }
+.ibox.cl { background:#fdecea; border:1px solid #f0b8ae; color:#7a2a1a; }
+.ibox.gl { background:#e8f5ee; border:1px solid #a8d8bc; color:#1a5a38; }
+.ibox strong { font-weight:600; }
+.ibox-title { font-weight:600; margin-bottom:4px; }
+
+/* ── GRID 2 ── */
+.g2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.g3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+@media(max-width:540px){ .g2,.g3{ grid-template-columns:1fr; } }
+
+/* ── MINI BOX ── */
+.mbox { background:var(--bg); border-radius:var(--rsm); padding:.8rem 1rem; border:1px solid var(--border); }
+.mbox-title { font-size:12px; font-weight:600; color:var(--text); margin-bottom:4px; }
+.mbox-body  { font-size:12px; color:var(--muted); line-height:1.65; }
+
+/* ── 3 PILLARS ── */
+.pillars { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:.8rem 0; }
+.pillar { border-radius:10px; padding:.9rem; text-align:center; }
+.pillar-icon { font-size:1.5rem; margin-bottom:5px; }
+.pillar-name { font-size:12px; font-weight:600; margin-bottom:3px; }
+.pillar-desc { font-size:11px; line-height:1.5; }
+@media(max-width:480px){ .pillars{ grid-template-columns:1fr; } }
+
+/* ── CODE ── */
+.code {
+  background: var(--navy); border-radius:var(--rsm);
+  padding:.9rem 1.1rem; font-family:'JetBrains Mono',monospace;
+  font-size:12px; color:#a8d8ea; overflow-x:auto;
+  line-height:1.8; margin:.6rem 0;
+}
+.code .kw  { color:#79b8ff; }
+.code .str { color:#85e89d; }
+.code .cm  { color:#566880; }
+.code .fn  { color:#b392f0; }
+.code .op  { color:#f97583; }
+
+/* ── TREE DIAGRAM ── */
+.tree { font-family:'JetBrains Mono',monospace; font-size:12.5px; line-height:2; padding:.8rem .5rem; }
+.tree-root { color:#79b8ff; font-size:13px; font-weight:600; margin-bottom:2px; }
+.tree-l1   { color:#b392f0; padding-left:1.2rem; }
+.tree-l2   { color:#85e89d; padding-left:2.8rem; }
+.tree-l2.cm{ color:#566880; }
+.tree-sep  { color:#2d4a60; }
+
+/* ── MODULE GRID ── */
+.modgrid { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+@media(max-width:540px){ .modgrid{ grid-template-columns:1fr; } }
+.modchip {
+  display:flex; align-items:center; gap:10px;
+  background:var(--card); border:1px solid var(--border);
+  border-radius:var(--rsm); padding:.7rem .9rem;
+}
+.modicon { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; background:#eef4fd; }
+.modname { font-size:12px; font-weight:500; color:var(--text); line-height:1.3; }
+.modsub  { font-size:10.5px; color:var(--light); }
+
+/* ── REPORT LIST ── */
+.rlist { display:flex; flex-direction:column; gap:6px; }
+.ritem { display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--border); border-radius:var(--rsm); padding:.7rem 1rem; }
+.rnum  { font-size:10px; font-family:'JetBrains Mono',monospace; background:#f0f6ff; color:var(--blue-dk); width:30px; height:30px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-weight:600; flex-shrink:0; }
+.rname { font-size:13px; font-weight:500; color:var(--text); }
+.rsub  { font-size:11px; color:var(--light); }
+
+/* ── CONCEPT CARDS ── */
+.ccgrid { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+@media(max-width:540px){ .ccgrid{ grid-template-columns:1fr; } }
+.cc {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:var(--rsm); padding:.8rem .9rem;
+  cursor:pointer; transition:border-color .2s, background .2s;
+}
+.cc:hover { border-color:var(--blue); background:#f5f9ff; }
+.cc.open  { border-color:var(--blue); background:#f0f6ff; }
+.cc-head  { display:flex; align-items:center; gap:6px; }
+.cc-n     { font-size:9px; font-family:'JetBrains Mono',monospace; background:#e0ecfa; color:var(--blue-dk); padding:2px 6px; border-radius:4px; flex-shrink:0; }
+.cc-name  { font-size:13px; font-weight:600; color:var(--text); flex:1; }
+.cc-arr   { font-size:11px; color:var(--light); transition:transform .2s; }
+.cc.open .cc-arr { transform:rotate(90deg); }
+.cc-def   { font-size:12px; color:var(--muted); line-height:1.65; margin-top:7px; padding-top:7px; border-top:1px solid var(--border); display:none; }
+.cc.open .cc-def { display:block; }
+
+/* ── GENERATIONS TABLE ── */
+.gtable { width:100%; border-collapse:collapse; font-size:12.5px; border-radius:var(--rsm); overflow:hidden; }
+.gtable th { background:var(--navy); color:#7ab8f0; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:1px; padding:9px 12px; text-align:left; }
+.gtable td { padding:8px 12px; border-bottom:1px solid var(--border); color:var(--muted); vertical-align:top; }
+.gtable tr:last-child td { border-bottom:none; }
+.gtable tr:hover td { background:#f8f9fc; }
+.gen-lbl { font-weight:600; color:var(--text); font-size:12px; }
+
+/* ── BIBLIOGRAPHY ── */
+.bib-wrap { margin-top:1.4rem; }
+.bib-sep  { display:flex; align-items:center; gap:8px; margin-bottom:.7rem; }
+.bib-sep-line { flex:1; height:1px; background:var(--border); }
+.bib-sep-txt  { font-size:10px; font-family:'JetBrains Mono',monospace; color:var(--light); letter-spacing:1.5px; white-space:nowrap; }
+.bib-links { display:flex; flex-direction:column; gap:5px; }
+.bib-a {
+  display:flex; align-items:center; gap:10px;
+  background:#f8f9fc; border:1px solid var(--border); border-radius:var(--rsm);
+  padding:.6rem .9rem; text-decoration:none; transition:border-color .2s, background .2s;
+}
+.bib-a:hover { border-color:var(--blue); background:#f0f6ff; }
+.bib-ico  { width:26px; height:26px; border-radius:6px; background:var(--blue); color:#fff; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.bib-txt  { flex:1; min-width:0; }
+.bib-src  { font-size:10px; font-family:'JetBrains Mono',monospace; color:var(--light); }
+.bib-ttl  { font-size:12px; font-weight:500; color:var(--text); }
+.bib-url  { font-size:10.5px; color:var(--blue); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; max-width:100%; }
+.bib-arr  { font-size:13px; color:var(--light); flex-shrink:0; }
+
+/* ── PILLS ── */
+.pill { display:inline-block; font-size:11px; font-weight:500; padding:3px 10px; border-radius:20px; }
+.pbl { background:#dceeff; color:var(--blue-dk); }
+.ptl { background:#e0f7ef; color:#0a5a44; }
+.pal { background:#fef3e0; color:#7a4a08; }
+.ppl { background:#eeeafc; color:#3a258a; }
+
+/* ── ARCH BOXES ── */
+.arch { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin:.8rem 0; }
+.arch-box { border-radius:10px; padding:.85rem; text-align:center; }
+.arch-box .a-icon { font-size:1.3rem; margin-bottom:4px; }
+.arch-box .a-name { font-size:12px; font-weight:600; margin-bottom:3px; }
+.arch-box .a-tech { font-size:11px; font-family:'JetBrains Mono',monospace; margin-bottom:3px; }
+.arch-box .a-desc { font-size:10.5px; line-height:1.5; }
+.arch-box.l1 { background:#eef4fd; }
+.arch-box.l1 .a-name { color:#1a4a80; }
+.arch-box.l1 .a-tech { color:var(--blue); }
+.arch-box.l1 .a-desc { color:#4a6a90; }
+.arch-box.l2 { background:#e0f7ef; }
+.arch-box.l2 .a-name { color:#0a5a44; }
+.arch-box.l2 .a-tech { color:var(--teal); }
+.arch-box.l2 .a-desc { color:#3a7a60; }
+.arch-box.l3 { background:#fef3e0; }
+.arch-box.l3 .a-name { color:#7a4a08; }
+.arch-box.l3 .a-tech { color:var(--amber); }
+.arch-box.l3 .a-desc { color:#9a6a28; }
+@media(max-width:500px){ .arch{ grid-template-columns:1fr; } }
+
+/* ── ENTREGABLE STEPS ── */
+.esteps { display:flex; flex-direction:column; gap:7px; }
+.estep  { display:flex; gap:12px; background:var(--card); border:1px solid var(--border); border-radius:var(--rsm); padding:.8rem 1rem; }
+.estep-num { width:34px; height:34px; border-radius:8px; background:var(--navy); color:#7ab8f0; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.estep-name { font-size:13px; font-weight:600; color:var(--text); margin-bottom:2px; }
+.estep-desc { font-size:12px; color:var(--muted); line-height:1.6; }
+
+/* ── GITHUB LINK ── */
+.gh-box {
+  display:flex; align-items:center; gap:14px;
+  background:var(--navy); border-radius:var(--radius);
+  padding:1.1rem 1.3rem; margin:.8rem 0;
+  border:1px solid rgba(255,255,255,.08);
+  text-decoration:none; transition: border-color .2s;
+}
+.gh-box:hover { border-color:rgba(45,125,210,.5); }
+.gh-icon { font-size:2rem; flex-shrink:0; }
+.gh-label { font-size:11px; font-family:'JetBrains Mono',monospace; color:#566880; margin-bottom:2px; letter-spacing:1px; }
+.gh-name  { font-size:14px; font-weight:600; color:#fff; margin-bottom:2px; }
+.gh-url   { font-size:12px; color:#7ab8f0; }
+.gh-arrow { margin-left:auto; font-size:1.2rem; color:#566880; flex-shrink:0; }
+
+/* ── SCROLL HINT ── */
+.scroll-hint {
+  position:fixed; bottom:1rem; right:1rem;
+  background:var(--navy); border:1px solid rgba(255,255,255,.1);
+  color:#7ab8f0; font-size:10px; font-family:'JetBrains Mono',monospace;
+  padding:5px 10px; border-radius:6px; z-index:100;
+  opacity:.7; pointer-events:none;
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-logo">CONQUISTADORES · IASD</div>
+  <div class="topbar-tabs">
+    <button class="tab active" onclick="go('s0',this)"><span class="tab-badge">00</span> Inicio</button>
+    <button class="tab" onclick="go('s1',this)"><span class="tab-badge">01</span> Historia</button>
+    <button class="tab" onclick="go('s2',this)"><span class="tab-badge">02</span> Lógica</button>
+    <button class="tab" onclick="go('s3',this)"><span class="tab-badge">03</span> Lenguaje</button>
+    <button class="tab" onclick="go('s4',this)"><span class="tab-badge">04</span> Sistema</button>
+    <button class="tab" onclick="go('s5',this)"><span class="tab-badge">05</span> Conceptos</button>
+  </div>
+</div>
+
+<div class="slides-wrap">
+
+<!-- ══════════════════════ SLIDE 0 — PORTADA ══════════════════════ -->
+<div class="slide active" id="slide-s0">
+  <div class="slide-hero blue" style="min-height:calc(100vh - 58px); display:flex; flex-direction:column; justify-content:center;">
+    <div class="sh-orb sh-orb1"></div>
+    <div class="sh-orb sh-orb2"></div>
+    <div class="sh-inner" style="max-width:700px;">
+      <div class="sh-eyebrow">ESPECIALIDAD TÉCNICA · CLUB DE CONQUISTADORES IASD</div>
+      <h1 class="sh-title" style="font-size:clamp(2rem,5vw,3.2rem);">Informática<br><span style="color:#2d7dd2;">Programable</span></h1>
+      <p class="sh-sub" style="font-size:1rem; margin-top:.6rem; max-width:480px;">Guía pedagógica completa para conquistadores de 17 años en adelante. Navega cada requisito con las flechas o las pestañas superiores.</p>
+      <div class="sh-chips" style="margin-top:2rem;">
+        <span class="sh-chip">📜 Req 01 — Historia</span>
+        <span class="sh-chip">🧠 Req 02 — Lógica</span>
+        <span class="sh-chip">🐍 Req 03 — Lenguaje</span>
+        <span class="sh-chip">🏛 Req 04 — Sistema</span>
+        <span class="sh-chip">🧩 Req 05 — Conceptos</span>
+      </div>
+      <div style="margin-top:2.5rem; display:flex; gap:1rem; flex-wrap:wrap;">
+        <div style="background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:.7rem 1.2rem; text-align:center;">
+          <div style="font-size:1.6rem; font-weight:700; color:#fff;">5</div>
+          <div style="font-size:10px; font-family:'JetBrains Mono',monospace; color:#566880; letter-spacing:1px;">REQUISITOS</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:.7rem 1.2rem; text-align:center;">
+          <div style="font-size:1.6rem; font-weight:700; color:#fff;">13</div>
+          <div style="font-size:10px; font-family:'JetBrains Mono',monospace; color:#566880; letter-spacing:1px;">MÓDULOS</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:.7rem 1.2rem; text-align:center;">
+          <div style="font-size:1.6rem; font-weight:700; color:#fff;">18</div>
+          <div style="font-size:10px; font-family:'JetBrains Mono',monospace; color:#566880; letter-spacing:1px;">CONCEPTOS</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:.7rem 1.2rem; text-align:center;">
+          <div style="font-size:1.6rem; font-weight:700; color:#fff;">17+</div>
+          <div style="font-size:10px; font-family:'JetBrains Mono',monospace; color:#566880; letter-spacing:1px;">EDAD</div>
+        </div>
+      </div>
+      <button onclick="go('s1', document.querySelectorAll('.tab')[1])" style="margin-top:2rem; background:var(--blue); color:#fff; border:none; border-radius:10px; padding:.8rem 1.8rem; font-size:14px; font-weight:600; cursor:pointer; font-family:'Outfit',sans-serif;">Empezar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ SLIDE 1 — HISTORIA ══════════════════════ -->
+<div class="slide" id="slide-s1">
+  <div class="slide-hero blue">
+    <div class="sh-orb sh-orb1"></div><div class="sh-orb sh-orb2"></div>
+    <div class="sh-inner">
+      <div class="sh-eyebrow">REQUISITO 01</div>
+      <h1 class="sh-title">Historia de los Lenguajes<br>de Programación</h1>
+      <p class="sh-sub">Informe escrito de mínimo 2 páginas. Usa esta línea de tiempo como estructura narrativa.</p>
+      <div class="sh-chips">
+        <span class="sh-chip">🕰 Desde 1843</span>
+        <span class="sh-chip">📜 Informe ≥ 2 páginas</span>
+        <span class="sh-chip">🌐 Contexto histórico</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="ibox bl">
+      <div class="ibox-title">💡 Cómo estructurar tu informe</div>
+      No copies definiciones: cuenta la historia como una <strong>narrativa</strong>. La Segunda Guerra Mundial aceleró el desarrollo de las computadoras; la Guerra Fría impulsó los lenguajes científicos; internet transformó los lenguajes de propósito general. Conecta los inventos con su época.
+    </div>
+
+    <div class="card al">
+      <div class="card-head">🕰 Línea del tiempo completa</div>
+      <div class="tl">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-era">1843</div>
+          <div class="tl-name">Ada Lovelace — El primer algoritmo</div>
+          <div class="tl-desc">Matemática inglesa que escribió el primer algoritmo destinado a ejecutarse en la Máquina Analítica de Babbage. Aunque la máquina nunca se construyó, Ada es reconocida como la <strong>primera programadora de la historia</strong>. El lenguaje Ada (1983) fue nombrado en su honor por el Departamento de Defensa de EE.UU.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#1d9e75; box-shadow:0 0 0 2px #1d9e75;"></div>
+          <div class="tl-era" style="color:#1d9e75;">1940s</div>
+          <div class="tl-name">Código Máquina y Ensamblador</div>
+          <div class="tl-desc">Las primeras computadoras electrónicas (ENIAC, 1945) se programaban con interruptores físicos y tarjetas perforadas en código binario puro. El ensamblador fue la primera capa de abstracción: permitió escribir instrucciones simbólicas (MOV, ADD) en lugar de secuencias de 0s y 1s.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#e8901a; box-shadow:0 0 0 2px #e8901a;"></div>
+          <div class="tl-era" style="color:#e8901a;">1957</div>
+          <div class="tl-name">FORTRAN — John Backus (IBM)</div>
+          <div class="tl-desc">Formula Translation: el primer lenguaje de alto nivel de uso masivo, diseñado para cálculos científicos. Demostró que el código podía parecerse al álgebra. Redujo el tiempo de programación de semanas a días. Aún se usa en meteorología y física computacional.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#6040c8; box-shadow:0 0 0 2px #6040c8;"></div>
+          <div class="tl-era" style="color:#6040c8;">1958–1960</div>
+          <div class="tl-name">LISP y COBOL — Dos paradigmas opuestos</div>
+          <div class="tl-desc"><strong>LISP</strong> (John McCarthy, 1958): el lenguaje de la inteligencia artificial, basado en listas y recursión. <strong>COBOL</strong> (Grace Hopper, 1959): el lenguaje de los negocios y la banca. Grace Hopper también acuñó el término "bug" al encontrar una polilla en un relé de su computadora.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#d64e35; box-shadow:0 0 0 2px #d64e35;"></div>
+          <div class="tl-era" style="color:#d64e35;">1972</div>
+          <div class="tl-name">Lenguaje C — Dennis Ritchie (Bell Labs)</div>
+          <div class="tl-desc">El padre de casi todos los lenguajes modernos. Creado para reescribir el sistema operativo UNIX, logró portabilidad sin sacrificar eficiencia. Su influencia directa se ve en C++, Java, Python, JavaScript y prácticamente cualquier lenguaje que uses hoy.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#2d7dd2; box-shadow:0 0 0 2px #2d7dd2;"></div>
+          <div class="tl-era">1983–1995</div>
+          <div class="tl-name">C++, Java y Python — La era de los objetos</div>
+          <div class="tl-desc"><strong>C++ (1983)</strong>: Bjarne Stroustrup añadió POO a C. <strong>Java (1995)</strong>: James Gosling (Sun Microsystems) creó el lema "Write once, run anywhere". <strong>Python (1991)</strong>: Guido van Rossum buscó un lenguaje tan legible como el inglés ordinario.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#2e8b57; box-shadow:0 0 0 2px #2e8b57;"></div>
+          <div class="tl-era" style="color:#2e8b57;">1995–2010</div>
+          <div class="tl-name">JavaScript, PHP, Ruby, C# — La explosión web</div>
+          <div class="tl-desc">La World Wide Web impulsó <strong>JavaScript</strong> (Brendan Eich, ¡10 días de desarrollo en Netscape!) y <strong>PHP</strong> para servidores. <strong>Ruby</strong> (Yukihiro Matsumoto) priorizó la felicidad del programador. <strong>C# (2000)</strong> fue la respuesta de Microsoft a Java.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#e24b4a; box-shadow:0 0 0 2px #e24b4a;"></div>
+          <div class="tl-era" style="color:#e24b4a;">2010 – hoy</div>
+          <div class="tl-name">Go, Rust, Kotlin, Swift, TypeScript</div>
+          <div class="tl-desc"><strong>Go (Google, 2009)</strong>: simplicidad y concurrencia. <strong>Rust (Mozilla, 2010)</strong>: seguridad de memoria sin recolector de basura. <strong>Kotlin (2011)</strong> y <strong>Swift (2014)</strong>: modernización del desarrollo móvil. <strong>TypeScript (2012)</strong>: tipado estático para JavaScript a gran escala.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BIBLIOGRAFÍA REQ 1 -->
+    <div class="bib-wrap">
+      <div class="bib-sep"><div class="bib-sep-line"></div><div class="bib-sep-txt">BIBLIOGRAFÍA — REQUISITO 01</div><div class="bib-sep-line"></div></div>
+      <div class="bib-links">
+        <a class="bib-a" href="https://www.computer.org/publications/tech-news/events/what-is-the-history-of-programming" target="_blank">
+          <div class="bib-ico">🖥</div><div class="bib-txt"><div class="bib-src">IEEE Computer Society</div><div class="bib-ttl">What is the History of Programming Languages?</div><div class="bib-url">computer.org/publications/tech-news/events/what-is-the-history-of-programming</div></div><div class="bib-arr">↗</div>
+        </a>
+        <a class="bib-a" href="https://es.wikipedia.org/wiki/Historia_de_los_lenguajes_de_programaci%C3%B3n" target="_blank">
+          <div class="bib-ico">📖</div><div class="bib-txt"><div class="bib-src">Wikipedia en Español</div><div class="bib-ttl">Historia de los lenguajes de programación</div><div class="bib-url">es.wikipedia.org/wiki/Historia_de_los_lenguajes_de_programación</div></div><div class="bib-arr">↗</div>
+        </a>
+        <a class="bib-a" href="https://developer.mozilla.org/es/docs/Learn/JavaScript/First_steps/What_is_JavaScript" target="_blank">
+          <div class="bib-ico">🌐</div><div class="bib-txt"><div class="bib-src">MDN Web Docs · Mozilla</div><div class="bib-ttl">Historia y fundamentos del desarrollo web</div><div class="bib-url">developer.mozilla.org/es/docs/Learn</div></div><div class="bib-arr">↗</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ SLIDE 2 — LÓGICA ══════════════════════ -->
+<div class="slide" id="slide-s2">
+  <div class="slide-hero teal">
+    <div class="sh-orb sh-orb1"></div><div class="sh-orb sh-orb2"></div>
+    <div class="sh-inner">
+      <div class="sh-eyebrow">REQUISITO 02</div>
+      <h1 class="sh-title">Lógica de<br>Programación</h1>
+      <p class="sh-sub">El puente entre el pensamiento humano y el lenguaje de la máquina. La habilidad más importante de un programador.</p>
+      <div class="sh-chips">
+        <span class="sh-chip">🧠 Pensamiento lógico</span>
+        <span class="sh-chip">🔢 Algoritmos</span>
+        <span class="sh-chip">🏗 3 estructuras base</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="card at">
+      <div class="card-head">🧠 ¿Qué es la Lógica de Programación?</div>
+      <div class="card-body">
+        <p>La <strong>lógica de programación</strong> es la capacidad de descomponer un problema en pasos ordenados, claros y precisos que una computadora pueda ejecutar sin ambigüedad. Es la habilidad de pensar como una máquina: sistemáticamente, sin dar nada por sobreentendido.</p>
+        <p>No depende de ningún lenguaje. La lógica aprendida en Python funciona igual en Java, C o cualquier otro lenguaje. <strong>El lenguaje es solo el vehículo; la lógica es la habilidad.</strong></p>
+        <p>Se formaliza mediante <strong>algoritmos</strong>: secuencias finitas de instrucciones que resuelven un problema específico en un número determinado de pasos.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">🏗 Las 3 estructuras universales (Teorema de Böhm-Jacopini, 1966)</div>
+      <div class="pillars">
+        <div class="pillar" style="background:#e0f7ef;">
+          <div class="pillar-icon">➡️</div>
+          <div class="pillar-name" style="color:#0a5a44;">Secuencia</div>
+          <div class="pillar-desc" style="color:#3a7a60;">Las instrucciones se ejecutan una tras otra, en el orden exacto en que fueron escritas.</div>
+        </div>
+        <div class="pillar" style="background:#fef3e0;">
+          <div class="pillar-icon">🔀</div>
+          <div class="pillar-name" style="color:#7a4a08;">Decisión</div>
+          <div class="pillar-desc" style="color:#9a6a28;">Si se cumple una condición, el flujo toma un camino; si no, toma otro. (if / else)</div>
+        </div>
+        <div class="pillar" style="background:#eeeafc;">
+          <div class="pillar-icon">🔁</div>
+          <div class="pillar-name" style="color:#3a258a;">Repetición</div>
+          <div class="pillar-desc" style="color:#5a45aa;">Un bloque de instrucciones se repite mientras una condición sea verdadera. (while / for)</div>
+        </div>
+      </div>
+      <div class="card-body" style="margin-top:.5rem;">
+        <p>El teorema demostró que <strong>cualquier programa del mundo puede escribirse usando solo estas tres estructuras</strong>. No se necesita nada más para resolver cualquier problema computable.</p>
+      </div>
+    </div>
+
+    <div class="card at">
+      <div class="card-head">💻 Las 3 estructuras en Python</div>
+      <div class="code">
+<span class="cm"># 1. SECUENCIA — se ejecuta línea por línea</span>
+nombre = <span class="str">"Juan"</span>
+edad   = 17
+print(<span class="str">f"Hola, {nombre}. Tienes {edad} años."</span>)
+
+<span class="cm"># 2. DECISIÓN — el flujo elige un camino</span>
+<span class="kw">if</span> edad >= 17:
+    print(<span class="str">"Puedes estar en Conquistadores"</span>)
+<span class="kw">else</span>:
+    print(<span class="str">"Eres demasiado joven para esta especialidad"</span>)
+
+<span class="cm"># 3. REPETICIÓN — se repite 5 veces</span>
+<span class="kw">for</span> i <span class="kw">in</span> range(5):
+    print(<span class="str">f"Vuelta número {i+1}"</span>)
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">🔑 ¿Qué es un algoritmo?</div>
+      <div class="card-body">
+        <p>Un <strong>algoritmo</strong> es una secuencia finita de instrucciones bien definidas que resuelven un problema en un número determinado de pasos. Todo programa de computadora es, en esencia, uno o varios algoritmos.</p>
+        <p>Un algoritmo debe tener: <span class="pill pbl">entrada</span> de datos, un <span class="pill ptl">proceso</span> definido, y una <span class="pill pal">salida</span> clara. Y siempre debe terminar — un algoritmo que nunca termina no es útil.</p>
+      </div>
+    </div>
+
+    <!-- BIBLIOGRAFÍA REQ 2 -->
+    <div class="bib-wrap">
+      <div class="bib-sep"><div class="bib-sep-line"></div><div class="bib-sep-txt">BIBLIOGRAFÍA — REQUISITO 02</div><div class="bib-sep-line"></div></div>
+      <div class="bib-links">
+        <a class="bib-a" href="https://www.sciencedirect.com/topics/computer-science/programming-logic" target="_blank">
+          <div class="bib-ico">📚</div><div class="bib-txt"><div class="bib-src">ScienceDirect · Computer Science</div><div class="bib-ttl">Programming Logic — Definición académica</div><div class="bib-url">sciencedirect.com/topics/computer-science/programming-logic</div></div><div class="bib-arr">↗</div>
+        </a>
+        <a class="bib-a" href="https://dccia.ua.es/dccia/inf/asignaturas/LPP/apuntes/tema1.pdf" target="_blank">
+          <div class="bib-ico">🎓</div><div class="bib-txt"><div class="bib-src">Universidad de Alicante — España</div><div class="bib-ttl">Introducción a los lenguajes de programación y paradigmas</div><div class="bib-url">dccia.ua.es — Lenguajes de Programación y Paradigmas</div></div><div class="bib-arr">↗</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ SLIDE 3 — LENGUAJE ══════════════════════ -->
+<div class="slide" id="slide-s3">
+  <div class="slide-hero amber">
+    <div class="sh-orb sh-orb1"></div><div class="sh-orb sh-orb2"></div>
+    <div class="sh-inner">
+      <div class="sh-eyebrow">REQUISITO 03</div>
+      <h1 class="sh-title">Lenguaje elegido:<br><span style="color:#e8901a;">Python</span></h1>
+      <p class="sh-sub">Origen, filosofía y por qué es el lenguaje ideal para desarrollar el sistema del club.</p>
+      <div class="sh-chips">
+        <span class="sh-chip">🐍 Creado en 1991</span>
+        <span class="sh-chip">👤 Guido van Rossum</span>
+        <span class="sh-chip">🥇 Lenguaje #1 mundial 2024</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="card aa">
+      <div class="card-head">🐍 Origen de Python</div>
+      <div class="card-body">
+        <p>Python fue creado por <strong>Guido van Rossum</strong>, programador neerlandés, mientras trabajaba en el Centro para las Matemáticas e Informática (CWI) en Ámsterdam, Países Bajos. La primera versión pública (0.9.0) fue publicada en <strong>febrero de 1991</strong>.</p>
+        <p><strong>El nombre no viene de la serpiente.</strong> Van Rossum era fan del programa cómico británico <em>Monty Python's Flying Circus</em> y quería un nombre corto, único y ligeramente misterioso.</p>
+        <p>Su filosofía de diseño quedó plasmada en el <strong>PEP 20 — The Zen of Python</strong>: "Lo bello es mejor que lo feo", "Explícito es mejor que implícito", "La legibilidad cuenta". Python debía leerse casi como pseudocódigo en inglés.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">📊 ¿Por qué Python para el sistema del Club?</div>
+      <div class="g2">
+        <div class="mbox">
+          <div class="mbox-title">✅ Ventajas para este proyecto</div>
+          <div class="mbox-body">Gratuito y de código abierto<br>Sintaxis legible como inglés<br>Comunidad enorme en español<br>Bibliotecas para GUI, BD y PDFs<br>Multiplataforma: Windows, Mac, Linux<br>Ideal para aprender POO</div>
+        </div>
+        <div class="mbox">
+          <div class="mbox-title">🛠 Stack tecnológico</div>
+          <div class="mbox-body"><strong>Tkinter</strong> — Interfaz gráfica<br><strong>SQLite3</strong> — Base de datos local<br><strong>ReportLab</strong> — Generación de PDFs<br><strong>VS Code</strong> — Editor recomendado<br><strong>Git</strong> — Control de versiones<br><strong>GitHub</strong> — Código fuente público</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card aa">
+      <div class="card-head">📈 Python en el mundo hoy</div>
+      <div class="card-body">
+        <p>Según el índice <strong>TIOBE (2024)</strong>, Python es el lenguaje de programación más popular del mundo, superando a Java y C++ por primera vez. Es el lenguaje dominante en:</p>
+      </div>
+      <div class="g3" style="margin-top:.8rem;">
+        <div class="mbox" style="text-align:center;">
+          <div style="font-size:1.3rem;">🤖</div>
+          <div class="mbox-title" style="text-align:center;">Inteligencia Artificial</div>
+          <div class="mbox-body" style="text-align:center;">TensorFlow, PyTorch, scikit-learn</div>
+        </div>
+        <div class="mbox" style="text-align:center;">
+          <div style="font-size:1.3rem;">📊</div>
+          <div class="mbox-title" style="text-align:center;">Ciencia de Datos</div>
+          <div class="mbox-body" style="text-align:center;">Pandas, NumPy, Matplotlib</div>
+        </div>
+        <div class="mbox" style="text-align:center;">
+          <div style="font-size:1.3rem;">🌐</div>
+          <div class="mbox-title" style="text-align:center;">Desarrollo Web</div>
+          <div class="mbox-body" style="text-align:center;">Django, Flask, FastAPI</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BIBLIOGRAFÍA REQ 3 -->
+    <div class="bib-wrap">
+      <div class="bib-sep"><div class="bib-sep-line"></div><div class="bib-sep-txt">BIBLIOGRAFÍA — REQUISITO 03</div><div class="bib-sep-line"></div></div>
+      <div class="bib-links">
+        <a class="bib-a" href="https://docs.python.org/es/3/faq/general.html" target="_blank">
+          <div class="bib-ico">🐍</div><div class="bib-txt"><div class="bib-src">Python.org — Documentación oficial en español</div><div class="bib-ttl">Historia y filosofía de Python — FAQ oficial</div><div class="bib-url">docs.python.org/es/3/faq/general.html</div></div><div class="bib-arr">↗</div>
+        </a>
+        <a class="bib-a" href="https://peps.python.org/pep-0020/" target="_blank">
+          <div class="bib-ico">📜</div><div class="bib-txt"><div class="bib-src">Python Enhancement Proposals</div><div class="bib-ttl">PEP 20 — The Zen of Python (filosofía del lenguaje)</div><div class="bib-url">peps.python.org/pep-0020</div></div><div class="bib-arr">↗</div>
+        </a>
+        <a class="bib-a" href="https://www.tiobe.com/tiobe-index/" target="_blank">
+          <div class="bib-ico">📈</div><div class="bib-txt"><div class="bib-src">TIOBE Index — Referencia mundial</div><div class="bib-ttl">Python como lenguaje #1 del mundo (actualización mensual)</div><div class="bib-url">tiobe.com/tiobe-index</div></div><div class="bib-arr">↗</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ SLIDE 4 — SISTEMA ══════════════════════ -->
+<div class="slide" id="slide-s4">
+  <div class="slide-hero purple">
+    <div class="sh-orb sh-orb1"></div><div class="sh-orb sh-orb2"></div>
+    <div class="sh-inner">
+      <div class="sh-eyebrow">REQUISITO 04</div>
+      <h1 class="sh-title">Sistema de Administración<br>del Club de Conquistadores</h1>
+      <p class="sh-sub">13 módulos integrados. Arquitectura de 3 capas. Desarrollado en Python + SQLite + Tkinter.</p>
+      <div class="sh-chips">
+        <span class="sh-chip">🏛 13 módulos</span>
+        <span class="sh-chip">🗃 Base de datos local</span>
+        <span class="sh-chip">📄 6 tipos de informes</span>
+        <span class="sh-chip">💻 Código en GitHub</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ARQUITECTURA -->
+    <div class="card ap">
+      <div class="card-head">🏗 Arquitectura del sistema — 3 capas</div>
+      <div class="arch">
+        <div class="arch-box l1">
+          <div class="a-icon">🖥</div>
+          <div class="a-name">Presentación</div>
+          <div class="a-tech">Tkinter</div>
+          <div class="a-desc">Lo que el usuario ve e interactúa. Ventanas, formularios, botones y tablas.</div>
+        </div>
+        <div class="arch-box l2">
+          <div class="a-icon">⚙️</div>
+          <div class="a-name">Lógica</div>
+          <div class="a-tech">Clases Python</div>
+          <div class="a-desc">Lo que el sistema hace. Validaciones, cálculos y generación de informes.</div>
+        </div>
+        <div class="arch-box l3">
+          <div class="a-icon">🗃</div>
+          <div class="a-name">Datos</div>
+          <div class="a-tech">SQLite</div>
+          <div class="a-desc">Donde se guarda todo. Base de datos local, sin instalación adicional.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESTRUCTURA DE CARPETAS -->
+    <div class="card ap">
+      <div class="card-head">📁 Estructura del proyecto</div>
+      <div class="tree">
+        <div class="tree-root">📦 club_conquistadores/</div>
+        <div class="tree-l1"><span class="tree-sep">├── </span>🐍 main.py <span style="color:#566880; font-size:11px;">— punto de entrada</span></div>
+        <div class="tree-l1"><span class="tree-sep">├── </span>🗃 database.py <span style="color:#566880; font-size:11px;">— conexión y tablas SQLite</span></div>
+        <div class="tree-l1"><span class="tree-sep">├── </span>📂 modules/</div>
+        <div class="tree-l2"><span class="tree-sep">├── </span>conquistadores.py</div>
+        <div class="tree-l2"><span class="tree-sep">├── </span>mensualidades.py</div>
+        <div class="tree-l2"><span class="tree-sep">├── </span>caja.py</div>
+        <div class="tree-l2"><span class="tree-sep">├── </span>gastos.py</div>
+        <div class="tree-l2"><span class="tree-sep">├── </span>patrimonio.py</div>
+        <div class="tree-l2"><span class="tree-sep">├── </span>actas.py</div>
+        <div class="tree-l2 cm"><span class="tree-sep">└── </span>eventos.py</div>
+        <div class="tree-l1"><span class="tree-sep">├── </span>📂 reports/</div>
+        <div class="tree-l2 cm"><span class="tree-sep">└── </span>generador_pdf.py <span style="color:#566880; font-size:11px;">— ReportLab</span></div>
+        <div class="tree-l1"><span class="tree-sep">├── </span>💾 club.db <span style="color:#566880; font-size:11px;">— base de datos SQLite</span></div>
+        <div class="tree-l1 cm"><span class="tree-sep">└── </span>📂 docs/ → manual_usuario.pdf</div>
+      </div>
+    </div>
+
+    <!-- MÓDULOS CONTROL -->
+    <div class="card">
+      <div class="card-head">📦 Módulos de Registro y Control</div>
+      <div class="modgrid">
+        <div class="modchip"><div class="modicon">👥</div><div><div class="modname">Registro de Conquistadores</div><div class="modsub">Nombre, unidad, clase, especialidades completadas</div></div></div>
+        <div class="modchip"><div class="modicon">🏅</div><div><div class="modname">Registro de Especialidades</div><div class="modsub">Especialidades por conquistador, estado y fecha</div></div></div>
+        <div class="modchip"><div class="modicon">💰</div><div><div class="modname">Control de Mensualidades</div><div class="modsub">Pagos, fechas de vencimiento, deudas y estados</div></div></div>
+        <div class="modchip"><div class="modicon">🏦</div><div><div class="modname">Control de Caja</div><div class="modsub">Ingresos, egresos y saldo disponible en tiempo real</div></div></div>
+        <div class="modchip"><div class="modicon">🧾</div><div><div class="modname">Control de Gastos</div><div class="modsub">Categorías, montos, fechas y comprobantes</div></div></div>
+        <div class="modchip"><div class="modicon">🏛</div><div><div class="modname">Control de Patrimonio</div><div class="modsub">Inventario de bienes, valor, estado y ubicación</div></div></div>
+        <div class="modchip"><div class="modicon">📝</div><div><div class="modname">Control de Actas</div><div class="modsub">Reuniones, acuerdos tomados y firmas</div></div></div>
+        <div class="modchip"><div class="modicon">📅</div><div><div class="modname">Control de Eventos</div><div class="modsub">Actividades del club, fechas y participantes</div></div></div>
+      </div>
+    </div>
+
+    <!-- INFORMES -->
+    <div class="card ap">
+      <div class="card-head">📊 Módulos de Informes (6 requeridos)</div>
+      <div class="rlist">
+        <div class="ritem"><div class="rnum">I-01</div><div><div class="rname">Autorización de Salida</div><div class="rsub">Documento formal para actividades fuera del club, con firmas</div></div></div>
+        <div class="ritem"><div class="rnum">I-02</div><div><div class="rname">Flujo de Caja</div><div class="rsub">Resumen de ingresos y egresos en un período seleccionado</div></div></div>
+        <div class="ritem"><div class="rnum">I-03</div><div><div class="rname">Patrimonio / Bienes</div><div class="rsub">Listado actualizado de todos los bienes del club con su valor</div></div></div>
+        <div class="ritem"><div class="rnum">I-04</div><div><div class="rname">Libro de Actas y Eventos</div><div class="rsub">Cronología de reuniones y actividades con sus acuerdos</div></div></div>
+        <div class="ritem"><div class="rnum">I-05</div><div><div class="rname">Mensualidades</div><div class="rsub">Estado de pagos de todos los conquistadores, deudas y fechas</div></div></div>
+        <div class="ritem"><div class="rnum">I-06</div><div><div class="rname">Unidades, Clases y Conquistadores</div><div class="rsub">Listado completo de miembros organizados por categoría</div></div></div>
+      </div>
+    </div>
+
+    <!-- GITHUB -->
+    <a class="gh-box" href="https://github.com" target="_blank">
+      <div class="gh-icon">🐙</div>
+      <div>
+        <div class="gh-label">CÓDIGO FUENTE · GITHUB</div>
+        <div class="gh-name">Club Conquistadores — Sistema de Administración</div>
+        <div class="gh-url">github.com/tu-usuario/club-conquistadores</div>
+      </div>
+      <div class="gh-arrow">↗</div>
+    </a>
+
+    <div class="ibox pl">
+      <div class="ibox-title">📖 Manual de usuario</div>
+      El sistema incluye documentación completa: requisitos de instalación, instrucciones paso a paso con capturas de pantalla, descripción de cada módulo, cómo generar cada informe PDF y solución de problemas frecuentes.
+    </div>
+
+    <!-- BIBLIOGRAFÍA REQ 4 -->
+    <div class="bib-wrap">
+      <div class="bib-sep"><div class="bib-sep-line"></div><div class="bib-sep-txt">BIBLIOGRAFÍA — REQUISITO 04</div><div class="bib-sep-line"></div></div>
+      <div class="bib-links">
+        <a class="bib-a" href="https://docs.python.org/es/3/library/tkinter.html" target="_blank">
+          <div class="bib-ico">🖼</div><div class="bib-txt"><div class="bib-src">Python.org — Documentación oficial</div><div class="bib-ttl">Tkinter — Interfaz gráfica con Python</div><div class="bib-url">docs.python.org/es/3/library/tkinter.html</div></div><div class="bib-arr">↗</div>
+        </a>
+        <a class="bib-a" href="https://docs.python.org/es/3/library/sqlite3.html" target="_blank">
+          <div class="bib-ico">🗃</div><div class="bib-txt"><div class="bib-src">Python.org — Documentación oficial</div><div class="bib-ttl">sqlite3 — Base de datos ligera integrada</div><div class="bib-url">docs.python.org/es/3/library/sqlite3.html</div></div><div class="bib-arr">↗</div>
+        </a>
+        <a class="bib-a" href="https://www.reportlab.com/docs/reportlab-userguide.pdf" target="_blank">
+          <div class="bib-ico">📄</div><div class="bib-txt"><div class="bib-src">ReportLab — Documentación oficial</div><div class="bib-ttl">Generación de PDFs con Python</div><div class="bib-url">reportlab.com/docs/reportlab-userguide.pdf</div></div><div class="bib-arr">↗</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ SLIDE 5 — CONCEPTOS ══════════════════════ -->
+<div class="slide" id="slide-s5">
+  <div class="slide-hero coral">
+    <div class="sh-orb sh-orb1"></div><div class="sh-orb sh-orb2"></div>
+    <div class="sh-inner">
+      <div class="sh-eyebrow">REQUISITO 05 — OPCIÓN B</div>
+      <h1 class="sh-title">18 Conceptos<br>Técnicos Clave</h1>
+      <p class="sh-sub">Toca cada tarjeta para expandir la definición. Entiende la idea, no memorices — usa tus propias palabras con un ejemplo real.</p>
+      <div class="sh-chips">
+        <span class="sh-chip">🧩 18 definiciones</span>
+        <span class="sh-chip">📊 5 generaciones</span>
+        <span class="sh-chip">🎓 O presenta certificado</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="ibox cl">
+      <div class="ibox-title">🎓 Opción A — Certificado de curso (recomendada)</div>
+      <strong>CS50x de Harvard</strong> es gratuito, disponible en español y emite un certificado verificable en PDF. También puedes usar: <strong>freeCodeCamp</strong> (Python, gratuito), <strong>Coursera "Python para Todos"</strong> (U. de Michigan), o <strong>Kaggle Learn</strong>. Si ya tienes un certificado de algún curso de programación, ¡ya cumpliste este requisito!
+    </div>
+
+    <div class="card" style="margin-bottom:.5rem;">
+      <div class="card-head">🧩 Opción B — 18 Conceptos (toca para ver definición)</div>
+    </div>
+
+    <div class="ccgrid">
+      <div class="cc" onclick="tCC(this)"><div class="cc-head"><div class="cc-n">01</div><div class="cc-name">Código fuente</div><div class="cc-arr">▶</div></div><div class="cc-def">Texto escrito por el programador en un lenguaje legible por humanos (Python, Java, C++). Es la forma original del programa antes de ser traducido. Sin él, el software no puede ser modificado ni entendido por otros desarrolladores.</div></div>
+
+      <div class="cc" onclick="tCC(this)"><div class="cc-head"><div class="cc-n">02</div><div class="cc-name">Código máquina</div><div class="cc-arr">▶</div></div><div class="cc-def">Instrucciones en binario (0s y 1s) que el procesador ejecuta directamente. Es el nivel más bajo posible: específico para cada arquitectura de CPU. Ningún humano lo escribe directamente hoy; es el producto final de compilar código fuente.</div></div>
+
+      <div class="cc" onclick="tCC(this)"><div class="cc-head"><div class="cc-n">03</div><div class="cc-name">Compiladores</div><div class="cc-arr">▶</div></div><div class="cc-def">Programa que traduce todo el código fuente a código máquina de una sola vez, generando un archivo ejecutable antes de correr el programa. El resultado es muy rápido. Ejemplos: GCC para C/C++, javac para Java.</div></div>
+
+      <div class="cc" onclick="tCC(this)"><div class="cc-head"><div class="cc-n">04</div><div class="cc-name">Intérpretes</div><div class="cc-arr">▶</div></div><div class="cc-def">Traduce y ejecuta el código línea por línea en tiempo real, sin generar ejecutable previo. Más lento que el compilado, pero permite pruebas y correcciones inmediatas. Ejemplos: CPython (intérprete de Python), PHP, Ruby.</div></div>
+
+      <div class="cc" onclick="tCC(this)"><div class="cc-head"><div class="cc-n">05</div><div class="cc-name">Prog. lineal</div><div class="cc-arr">▶</div></div><div class="cc-def">El paradigma más básico: instrucciones que se ejecutan de forma secuencial, de principio a fin, sin bifurcaciones ni subrutinas. Útil para scripts muy simples. Es el punto de partida antes de aprender estructuras de control.</div></div>
+
+      <div class="cc" onclick="tCC(this)"><div class="cc-head"><div class="cc-n">06</div><div class="cc-name">Prog. modular</div><div class="cc-arr">▶</div></div><div class="cc-def">Divide el programa en módulos o funciones que realizan tareas específicas e independientes. Cada módulo tiene una responsabilidad clara. Ventajas: código reutilizable, fácil de depurar, equipos pueden trabajar en paralelo. Es el paso previo a la POO.</div></div>
+
+      <div class="cc" onclick="tCC(this)"><div class="cc-head"><div class="cc-n">07</div><div class="cc-name">Prog. estructurada</div><div class="cc-arr">▶</div></div><div class="cc-def">Cualquier programa puede escribirse con solo tres estructuras: secuencia, selección (if/else) y repetición (for/while). Propuesta por Dijkstra, eliminó el caótico comando GOTO que hacía el código ilegible y difícil de mantener.</div></div>
+
+      <div class="cc" onclick="tCC(this)"><div class="cc-head"><div class="cc-n">08</div><div class="cc-name">POO</div><div class="cc-arr">▶</div></div><div class="cc-def">Programación Orientada a Objetos: modela el software como objetos con propiedades (atributos) y comportamientos (métodos). Sus cuatro pilares: Encapsulación (ocultar detalles), Herencia (reutilizar código), Polimorfismo (misma interfaz, distintos comportamientos) y Abstracción.</div></div>
+
+      <div class="cc" onclick="tCC(this)"><div class="cc-head"><div class="cc-n">09</div><div class="cc-name">Estructuras de tipos</div><div class="cc-arr">▶</div></div><div class="cc-def">Sistema que clasifica los datos para determinar qué operaciones se pueden realizar. Tipos básicos: entero (int), decimal (float), texto (string), booleano (True/False). Tipos compuestos: listas, tuplas, diccionarios, conjuntos y arreglos.</div></div>
+
+      <div class="cc" onclick="tCC(this)"><div class="cc-head"><div class="cc-n">10</div><div class="cc-name">Alto nivel</div><div class="cc-arr">▶</div></div><div class="cc-def">Lenguajes cuya sintaxis está próxima al lenguaje humano, alejados del hardware. Abstraen la gestión de memoria y el procesador. Son más fáciles de aprender y portables entre sistemas. Ejemplos: Python, Java, Ruby, Swift, Kotlin.</div></div>
+
+      <div class="cc" onclick="tCC(this)"><div class="cc-head"><div class="cc-n">11</div><div class="cc-name">Medio nivel</div><div class="cc-arr">▶</div></div><div class="cc-def">Combina abstracciones de alto nivel con acceso directo al hardware y la memoria. El ejemplo casi único es C: permite usar printf() como en alto nivel, pero también punteros y gestión manual de memoria. Ideal para sistemas operativos y drivers.</div></div>
+
+      <div class="cc" onclick="tCC(this)"><div class="cc-head"><div class="cc-n">12</div><div class="cc-name">Bajo nivel</div><div class="cc-arr">▶</div></div><div class="cc-def">Muy cercanos al hardware. Trabajan con registros, direcciones de memoria y el conjunto de instrucciones del procesador. El ensamblador (Assembly) es el ejemplo principal. Difíciles de aprender, no portables, pero extremadamente eficientes. Se usan en firmware y sistemas embebidos.</div></div>
+
+      <div class="cc" onclick="tCC(this)"><div class="cc-head"><div class="cc-n">13</div><div class="cc-name">Generaciones</div><div class="cc-arr">▶</div></div><div class="cc-def">Existen 5 generaciones: 1ª Código máquina · 2ª Ensamblador · 3ª Lenguajes de alto nivel (C, Java, Python) · 4ª Lenguajes de dominio específico (SQL, MATLAB, R) · 5ª Lenguajes de IA y lógica (Prolog, Lisp). Ver tabla abajo.</div></div>
+
+      <div class="cc" onclick="tCC(this)"><div class="cc-head"><div class="cc-n">14</div><div class="cc-name">Leng. compilado</div><div class="cc-arr">▶</div></div><div class="cc-def">Todo el código fuente se traduce a código máquina antes de ejecutar, generando un binario independiente. Ventaja: alta velocidad de ejecución. Desventaja: el binario es específico de una arquitectura/SO. Ejemplos: C, C++, Rust, Go.</div></div>
+
+      <div class="cc" onclick="tCC(this)"><div class="cc-head"><div class="cc-n">15</div><div class="cc-name">Leng. de script</div><div class="cc-arr">▶</div></div><div class="cc-def">Generalmente interpretados, diseñados para automatizar tareas o controlar aplicaciones. No requieren compilación explícita. Se caracterizan por tipado dinámico y facilidad de integración. Ejemplos: Bash, PowerShell, JavaScript, Perl, Python.</div></div>
+
+      <div class="cc" onclick="tCC(this)"><div class="cc-head"><div class="cc-n">16</div><div class="cc-name">Leng. interpretado</div><div class="cc-arr">▶</div></div><div class="cc-def">El código fuente es traducido y ejecutado instrucción por instrucción en tiempo real. Más flexible y permite pruebas rápidas (REPL). Más lento que el compilado porque la traducción ocurre durante la ejecución. Ejemplos: Python, Ruby, PHP, JavaScript.</div></div>
+
+      <div class="cc" onclick="tCC(this)"><div class="cc-head"><div class="cc-n">17</div><div class="cc-name">Paradigma</div><div class="cc-arr">▶</div></div><div class="cc-def">Estilo o modelo fundamental de programación. Los principales: Imperativo (dices cómo hacerlo paso a paso), Declarativo (dices qué quieres, no cómo), Funcional (funciones puras sin estado compartido), Orientado a Objetos (objetos con estado y comportamiento) y Lógico (reglas e inferencia). Python soporta varios a la vez.</div></div>
+
+      <div class="cc" onclick="tCC(this)"><div class="cc-head"><div class="cc-n">18</div><div class="cc-name">Sintaxis</div><div class="cc-arr">▶</div></div><div class="cc-def">Conjunto de reglas formales que define cómo se deben escribir las instrucciones en un lenguaje. Es la "gramática" del lenguaje de programación. Violación = error de sintaxis. Cada lenguaje tiene la suya: Python usa indentación, Java y C usan llaves {}, SQL usa palabras clave en mayúsculas.</div></div>
+    </div>
+
+    <!-- TABLA GENERACIONES -->
+    <div class="card" style="margin-top:1rem; padding:0; overflow:hidden;">
+      <div class="card-head" style="padding:1rem 1.3rem;">📊 Las 5 generaciones de lenguajes</div>
+      <table class="gtable">
+        <thead>
+          <tr><th>Gen.</th><th>Nombre</th><th>Ejemplos</th><th>Abstracción</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="gen-lbl">1ª</span></td><td>Código máquina</td><td style="font-family:'JetBrains Mono',monospace; font-size:11px;">0101 1001...</td><td>Ninguna — hardware puro</td></tr>
+          <tr><td><span class="gen-lbl">2ª</span></td><td>Ensamblador</td><td style="font-family:'JetBrains Mono',monospace; font-size:11px;">MOV, ADD, JMP</td><td>Muy baja — simbólico</td></tr>
+          <tr><td><span class="gen-lbl">3ª</span></td><td>Alto nivel</td><td>C, Java, Python, Ruby</td><td>Alta — lógica de negocio</td></tr>
+          <tr><td><span class="gen-lbl">4ª</span></td><td>Orientados a dominio</td><td>SQL, MATLAB, R, ABAP</td><td>Muy alta — tarea específica</td></tr>
+          <tr><td><span class="gen-lbl">5ª</span></td><td>IA y lógica</td><td>Prolog, LISP, GPT</td><td>Declarativo / inferencial</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- BIBLIOGRAFÍA REQ 5 -->
+    <div class="bib-wrap">
+      <div class="bib-sep"><div class="bib-sep-line"></div><div class="bib-sep-txt">BIBLIOGRAFÍA — REQUISITO 05</div><div class="bib-sep-line"></div></div>
+      <div class="bib-links">
+        <a class="bib-a" href="https://cs50.harvard.edu/x/" target="_blank">
+          <div class="bib-ico">🎓</div><div class="bib-txt"><div class="bib-src">Harvard University — OpenCourseWare</div><div class="bib-ttl">CS50x — Introducción a Ciencias de la Computación (gratuito + certificado)</div><div class="bib-url">cs50.harvard.edu/x</div></div><div class="bib-arr">↗</div>
+        </a>
+        <a class="bib-a" href="https://www.freecodecamp.org/espanol/learn/scientific-computing-with-python/" target="_blank">
+          <div class="bib-ico">💻</div><div class="bib-txt"><div class="bib-src">freeCodeCamp — En español, gratuito</div><div class="bib-ttl">Computación Científica con Python — Certificación gratuita</div><div class="bib-url">freecodecamp.org/espanol/learn/scientific-computing-with-python</div></div><div class="bib-arr">↗</div>
+        </a>
+        <a class="bib-a" href="https://diccionario.raing.es/es/lema/lenguaje-de-programaci%C3%B3n" target="_blank">
+          <div class="bib-ico">📖</div><div class="bib-txt"><div class="bib-src">Real Academia de Ingeniería de España</div><div class="bib-ttl">Lenguaje de programación — Definición y generaciones</div><div class="bib-url">diccionario.raing.es</div></div><div class="bib-arr">↗</div>
+        </a>
+        <a class="bib-a" href="https://dccia.ua.es/dccia/inf/asignaturas/LPP/apuntes/tema1.pdf" target="_blank">
+          <div class="bib-ico">📚</div><div class="bib-txt"><div class="bib-src">Universidad de Alicante — España</div><div class="bib-ttl">Paradigmas y tipos de lenguajes de programación</div><div class="bib-url">dccia.ua.es — Lenguajes de Programación y Paradigmas (PDF)</div></div><div class="bib-arr">↗</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- slides-wrap -->
+
+<script>
+  function go(id, btn) {
+    document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('slide-' + id).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('slide-' + id).scrollTop = 0;
+  }
+  function tCC(el) { el.classList.toggle('open'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informática Programable — Club de Conquistadores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-logo">
+      <img src="assets/images/Conquis-lite.png" alt="Conquistadores">
+      <img src="assets/images/logo_especialidad.png" alt="Especialidad">
+      <span class="desktop-only">CONQUISTADORES · IASD</span>
+    </div>
+    <div class="topbar-tabs">
+      <button class="tab active" onclick="go('s0',this)"><span class="tab-badge">00</span> Inicio</button>
+      <button class="tab" onclick="go('s1',this)"><span class="tab-badge">01</span> Historia</button>
+      <button class="tab" onclick="go('s2',this)"><span class="tab-badge">02</span> Lógica</button>
+      <button class="tab" onclick="go('s3',this)"><span class="tab-badge">03</span> Lenguaje</button>
+      <button class="tab" onclick="go('s4',this)"><span class="tab-badge">04</span> Sistema</button>
+      <button class="tab" onclick="go('s5',this)"><span class="tab-badge">05</span> Conceptos</button>
+    </div>
+  </div>
+
+  <div class="slides-wrap">
+
+    <!-- SLIDE 0 -->
+    <div class="slide active" id="slide-s0">
+      <div class="slide-hero blue"
+        style="min-height:calc(100vh - 58px); display:flex; flex-direction:column; justify-content:center;">
+        <div class="sh-orb sh-orb1"></div>
+        <div class="sh-orb sh-orb2"></div>
+        <div class="sh-inner hero-grid">
+
+          <!-- Left Column (65%) -->
+          <div>
+
+            <div class="sh-eyebrow">ACTIVIDADES PROFESIONALES · CLUB DE CONQUISTADORES</div>
+            <div class="hero-header-group">
+              <h1 class="sh-title hero-header-title">
+                Informática<br>Programable</h1>
+              <img src="assets/images/logo_especialidad.png" alt="Informática Programable" class="hero-header-logo">
+            </div>
+            <p class="sh-sub" style="font-size:1.05rem; margin-top:.6rem; max-width:500px;">Esta especialidad tiene el
+              objetivo de enseñar los fundamentos de la programación y la informática. Cabe resaltar que esta
+              especialidad es del año 2012.
+            </p>
+            <div class="sh-chips" style="margin-top:2rem;">
+              <span class="sh-chip">📜 Req 01 — Historia</span>
+              <span class="sh-chip">🧠 Req 02 — Lógica</span>
+              <span class="sh-chip">🐍 Req 03 — Lenguaje</span>
+              <span class="sh-chip">🏛 Req 04 — Sistema</span>
+              <span class="sh-chip">🧩 Req 05 — Conceptos</span>
+            </div>
+            <div style="margin-top:2.5rem; display:flex; gap:1rem; flex-wrap:wrap; justify-content:inherit;">
+              <div
+                style="background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:.7rem 1.2rem; text-align:center;">
+                <div
+                  style="font-size:10px; font-family:'JetBrains Mono',monospace; color:#fdfbf7; letter-spacing:1px; opacity:0.8;">
+                  REQUISITOS</div>
+                <div style="font-size:1.6rem; font-weight:700; color:#fff;">5</div>
+              </div>
+              <div
+                style="background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:.7rem 1.2rem; text-align:center;">
+                <div
+                  style="font-size:10px; font-family:'JetBrains Mono',monospace; color:#fdfbf7; letter-spacing:1px; opacity:0.8;">
+                  NIVEL</div>
+                <div style="font-size:1.6rem; font-weight:700; color:#fff;">3</div>
+              </div>
+              <div
+                style="background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:.7rem 1.2rem; text-align:center;">
+                <div
+                  style="font-size:10px; font-family:'JetBrains Mono',monospace; color:#fdfbf7; letter-spacing:1px; opacity:0.8;">
+                  Institución de Origen</div>
+                <div style="font-size:1.6rem; font-weight:700; color:#fff;">División Sudamericana</div>
+              </div>
+            </div>
+            <button class="btn-start" onclick="go('s1', document.querySelectorAll('.tab')[1])">Empezar <span class="mobile-swipe-text">o deslizar</span> →</button>
+          </div>
+
+          <!-- Right Column (35%) -->
+          <div class="hero-right">
+            <img src="assets/images/Conquis-lite.png" alt="Conquistadores" class="hero-right-logo">
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 1 -->
+    <div class="slide" id="slide-s1">
+      <div class="slide-hero blue">
+        <div class="sh-orb sh-orb1"></div>
+        <div class="sh-orb sh-orb2"></div>
+        <div class="sh-inner">
+          <div class="sh-eyebrow">REQUISITO 01</div>
+          <h1 class="sh-title">Historia de los Lenguajes<br>de Programación</h1>
+          <p class="sh-sub">Informe escrito de mínimo 2 páginas. Usa esta línea de tiempo como estructura narrativa.</p>
+          <div class="sh-chips">
+            <span class="sh-chip">Desde 1843</span>
+            <span class="sh-chip">Informe ≥ 2 páginas</span>
+            <span class="sh-chip">Contexto histórico</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="ibox bl">
+          <div class="ibox-title">Cómo estructurar tu informe</div>
+          No copies definiciones mecánicas: cuenta la historia como una <strong>narrativa continua</strong>. La Segunda
+          Guerra Mundial aceleró el desarrollo de las computadoras (ENIAC); la Guerra Fría impulsó los lenguajes
+          científicos (FORTRAN); e internet transformó los lenguajes de uso general (JavaScript, Python). Conecta cada
+          invento con la necesidad de su época.
+        </div>
+
+        <div class="card al">
+          <div class="card-head">Línea del tiempo completa</div>
+          <div class="tl">
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-era">1843</div>
+              <div class="tl-name">Ada Lovelace — El primer algoritmo</div>
+              <div class="tl-desc">Matemática inglesa que escribió el primer algoritmo destinado a la Máquina Analítica
+                de Babbage. Es reconocida mundialmente como la <strong>primera programadora</strong>.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:#1d9e75; box-shadow:0 0 0 2px #1d9e75;"></div>
+              <div class="tl-era" style="color:#1d9e75;">1940s</div>
+              <div class="tl-name">Código Máquina y Ensamblador</div>
+              <div class="tl-desc">Las primeras computadoras se programaban físicamente con cables e interruptores. El
+                ensamblador ofreció la primera abstracción usando mnemonicos básicos en lugar de puro 0 y 1 lógico.
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:#e8901a; box-shadow:0 0 0 2px #e8901a;"></div>
+              <div class="tl-era" style="color:#e8901a;">1957</div>
+              <div class="tl-name">FORTRAN — IBM</div>
+              <div class="tl-desc">El primer lenguaje de alto nivel ampliamente utilizado, diseñado específicamente para
+                cálculos matemáticos complejos, revolucionando la ingeniería moderna.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:#6040c8; box-shadow:0 0 0 2px #6040c8;"></div>
+              <div class="tl-era" style="color:#6040c8;">1958–1960</div>
+              <div class="tl-name">LISP y COBOL</div>
+              <div class="tl-desc">LISP nació para la investigación en Inteligencia Artificial temprana, mientras que
+                COBOL estructuró el mundo administrativo y bancario global durante décadas.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:#d64e35; box-shadow:0 0 0 2px #d64e35;"></div>
+              <div class="tl-era" style="color:#d64e35;">1972</div>
+              <div class="tl-name">Lenguaje C — Bell Labs</div>
+              <div class="tl-desc">Diseñado por Dennis Ritchie para reescribir UNIX. Es la base técnica fundamental del
+                mundo de la informática moderna y el origen sintáctico de muchos otros lenguajes.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:#2d7dd2; box-shadow:0 0 0 2px #2d7dd2;"></div>
+              <div class="tl-era">1980s – 1990s</div>
+              <div class="tl-name">La Era Distribuida y de los Objetos (C++, Java, Python)</div>
+              <div class="tl-desc">La programación asimila fuertemente el modelo Orientado a Objetos. Python y Java se
+                asientan promoviendo sintaxis más legibles o la promesa de "compilar una vez y ejecutar donde sea".
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:#2e8b57; box-shadow:0 0 0 2px #2e8b57;"></div>
+              <div class="tl-era" style="color:#2e8b57;">1995 – 2010</div>
+              <div class="tl-name">La Revolución Web (JavaScript, PHP, C#)</div>
+              <div class="tl-desc">Internet requiere dinamismo. Brendan Eich crea JavaScript en 10 días para el
+                navegador web. C# emerge dentro del ecosistema Microsoft .NET.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="background:#e24b4a; box-shadow:0 0 0 2px #e24b4a;"></div>
+              <div class="tl-era" style="color:#e24b4a;">2010 – Actualidad</div>
+              <div class="tl-name">Solidez y Concurrencia (Go, Rust, TypeScript, Swift)</div>
+              <div class="tl-desc">Ante sistemas multinúcleo masivos, lenguajes modernos priorizan seguridad estricta en
+                memoria, manejo seguro de errores asíncronos y robustez industrial.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BIBLIOGRAFÍA REQ 1 -->
+        <div class="bib-wrap">
+          <div class="bib-sep">
+            <div class="bib-sep-line"></div>
+            <div class="bib-sep-txt">BIBLIOGRAFÍA — REQUISITO 01</div>
+            <div class="bib-sep-line"></div>
+          </div>
+          <div class="bib-links">
+            <a class="bib-a" href="https://www.freecodecamp.org/news/a-brief-history-of-programming-languages/"
+              target="_blank">
+              <div class="bib-ico">F</div>
+              <div class="bib-txt">
+                <div class="bib-src">freeCodeCamp</div>
+                <div class="bib-ttl">A Brief History of Programming Languages</div>
+                <div class="bib-url">freecodecamp.org/news/a-brief-history-of-programming-languages</div>
+              </div>
+              <div class="bib-arr">↗</div>
+            </a>
+            <a class="bib-a" href="https://es.wikipedia.org/wiki/Historia_de_los_lenguajes_de_programaci%C3%B3n"
+              target="_blank">
+              <div class="bib-ico">W</div>
+              <div class="bib-txt">
+                <div class="bib-src">Wikipedia en Español</div>
+                <div class="bib-ttl">Historia de los lenguajes de programación</div>
+                <div class="bib-url">es.wikipedia.org/wiki/Historia_de_los_lenguajes_de_programación</div>
+              </div>
+              <div class="bib-arr">↗</div>
+            </a>
+            <a class="bib-a"
+              href="https://developer.mozilla.org/es/docs/Learn/JavaScript/First_steps/What_is_JavaScript"
+              target="_blank">
+              <div class="bib-ico">M</div>
+              <div class="bib-txt">
+                <div class="bib-src">MDN Web Docs · Mozilla</div>
+                <div class="bib-ttl">Historia y fundamentos del desarrollo web</div>
+                <div class="bib-url">developer.mozilla.org/es/docs/Learn</div>
+              </div>
+              <div class="bib-arr">↗</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide" id="slide-s2">
+      <div class="slide-hero teal">
+        <div class="sh-orb sh-orb1"></div>
+        <div class="sh-orb sh-orb2"></div>
+        <div class="sh-inner">
+          <div class="sh-eyebrow">REQUISITO 02</div>
+          <h1 class="sh-title">Lógica de<br>Programación</h1>
+          <p class="sh-sub">El puente entre el pensamiento humano intuitivo y el lenguaje metódico de la máquina. Es la
+            habilidad más importante del programador moderno.</p>
+          <div class="sh-chips">
+            <span class="sh-chip">Algoritmos</span>
+            <span class="sh-chip">Estructuras Base</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+
+        <div class="card at">
+          <div class="card-head">¿Qué es la Lógica de Programación?</div>
+          <div class="card-body">
+            <p>Es la capacidad de fragmentar un problema amplio en pasos muy específicos, organizados y libres de
+              ambigüedad para que un ente mecánico (la computadora) los complete con éxito. La máquina no presupone
+              nada.</p>
+            <p><strong>Analogía del mundo real:</strong> Preparar una receta de pastel. Si se le dice a un humano
+              "Hornea el pastel", la persona deduce la temperatura leyendo los envases y sabe prender la cocina. Una
+              computadora en cambio necesita instrucciones lógicas: "1. Si temperatura actual es menor a 180C, enciende
+              fuego" y así sucesivamente.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">Las 3 estructuras universales (Teorema de Böhm-Jacopini)</div>
+          <p style="font-size:14.5px; margin-bottom:1rem; color:var(--muted); line-height:1.6;">Todo lo computable por el
+            humano puede estructurarse apoyándose únicamente en los tres siguientes flujos. Absolutamente todas las
+            aplicaciones operan en base a combinaciones recursivas de estas estructuras simples:</p>
+
+          <img src="assets/images/logic_flow.png" alt="Concepto de Flujo Lógico" class="concept-img" />
+
+          <div class="pillars">
+            <div class="pillar" style="background:#e0f7ef;">
+              <div class="pillar-icon">Secuencia</div>
+              <img src="assets/images/example_sequence.png" alt="Ejemplo de Secuencia" class="pillar-img" />
+              <div class="pillar-desc" style="color:#3a7a60; text-align:left;">Instrucciones resueltas en cascada o fila
+                india.<br><br><strong>Ejemplo real:</strong> Pasos fijos para bañarte (1. Abrir agua, 2. Entrar...).
+              </div>
+            </div>
+            <div class="pillar" style="background:#fef3e0;">
+              <div class="pillar-icon">Decisión</div>
+              <img src="assets/images/paraguas.png" alt="Ejemplo de Decisión" class="pillar-img" />
+              <div class="pillar-desc" style="color:#9a6a28; text-align:left;">Evaluación que altera la ruta original de
+                acuerdo a una condición.<br><br><strong>Ejemplo real:</strong> Evaluar "¿Está lloviendo?" para decidir
+                si tomar o no el paraguas antes de salir.</div>
+            </div>
+            <div class="pillar" style="background:#eeeafc;">
+              <div class="pillar-icon">Repetición</div>
+              <img src="assets/images/batir_masa.jpg" alt="Ejemplo de Repetición" class="pillar-img" />
+              <div class="pillar-desc" style="color:#5a45aa; text-align:left;">Bucle que ejecuta una tarea
+                reiteradamente siempre que la condición sea vigente.<br><br><strong>Ejemplo real:</strong> Batir una
+                mezcla de masa <em>hasta</em> que toda la harina se disuelva uniformemente.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BIBLIOGRAFÍA REQ 2 -->
+        <div class="bib-wrap">
+          <div class="bib-sep">
+            <div class="bib-sep-line"></div>
+            <div class="bib-sep-txt">BIBLIOGRAFÍA — REQUISITO 02</div>
+            <div class="bib-sep-line"></div>
+          </div>
+          <div class="bib-links">
+            <a class="bib-a" href="https://en.wikipedia.org/wiki/Structured_program_theorem" target="_blank">
+              <div class="bib-ico">W</div>
+              <div class="bib-txt">
+                <div class="bib-src">Wikipedia en Inglés</div>
+                <div class="bib-ttl">Structured program theorem (Böhm-Jacopini)</div>
+                <div class="bib-url">en.wikipedia.org/wiki/Structured_program_theorem</div>
+              </div>
+              <div class="bib-arr">↗</div>
+            </a>
+            <a class="bib-a" href="https://es.wikipedia.org/wiki/L%C3%B3gica_de_programaci%C3%B3n" target="_blank">
+              <div class="bib-ico">W</div>
+              <div class="bib-txt">
+                <div class="bib-src">Wikipedia en Español</div>
+                <div class="bib-ttl">Lógica de programación — Fundamentos</div>
+                <div class="bib-url">es.wikipedia.org/wiki/Lógica_de_programación</div>
+              </div>
+              <div class="bib-arr">↗</div>
+            </a>
+            <a class="bib-a" href="https://es.wikipedia.org/wiki/Paradigma_de_programaci%C3%B3n" target="_blank">
+              <div class="bib-ico">W</div>
+              <div class="bib-txt">
+                <div class="bib-src">Wikipedia en Español</div>
+                <div class="bib-ttl">Paradigmas de programación y estructuras</div>
+                <div class="bib-url">es.wikipedia.org/wiki/Paradigma_de_programación</div>
+              </div>
+              <div class="bib-arr">↗</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide" id="slide-s3">
+      <div class="slide-hero amber">
+        <div class="sh-orb sh-orb1"></div>
+        <div class="sh-orb sh-orb2"></div>
+        <div class="sh-inner">
+          <div class="sh-eyebrow">REQUISITO 03</div>
+          <h1 class="sh-title">Lenguaje Estudiado:<br><span
+              style="color:#fff; text-shadow:0 0 10px rgba(255,255,255,0.3);">Python</span></h1>
+          <p class="sh-sub">La herramienta por excelencia seleccionada para comprender conceptos modernos por su
+            elegante proximidad con el lenguaje natural.</p>
+        </div>
+      </div>
+
+      <div class="content">
+
+        <div class="card aa">
+          <div class="card-head">Origen y Filosofía</div>
+          <div class="card-body">
+            <p>Concebido formalmente por <strong>Guido van Rossum</strong>, ingeniero de software neerlandés,
+              finalizando los años 80 y cristalizado en febrero del 1991 como la versión 0.9.0.</p>
+            <p>Su nombre no refiere temáticamente a ofidios; homenajea el sentido del humor particular de los artistas
+              de la comedia televisiva <em>Monty Python's Flying Circus</em>. El diseño de Python se rige rígidamente
+              por un manifiesto poético, el <strong>ZEN OF PYTHON (PEP-20)</strong>: "Lo simple es mejor que lo
+              complejo. La legibilidad cuenta".</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">Justificación para su Elección y Entorno de Trabajo</div>
+          <div class="g2">
+            <div class="mbox">
+              <div class="mbox-title">Ventajas Educativas</div>
+              <div class="mbox-body">Gramática asimilable al idioma inglés natural. Minimiza curvas empinadas de
+                conocimiento estructural gracias a su sangría rígida mandataria, ideal para formar disciplina lógica a
+                los jóvenes y nuevos estudiantes. Multiparadigma por naturaleza.</div>
+            </div>
+            <div class="mbox">
+              <div class="mbox-title">Entorno Técnico Aplicado</div>
+              <div class="mbox-body">Aplicaciones multiplataforma sin depender de servidores con su librería estándar.
+                En desarrollo base podemos acompañarlo de SQLite nativo (DB) y frameworks de interfaces gráficas maduras
+                para despliegues portátiles (Tkinter / PyQt / PyQt6).</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BIBLIOGRAFÍA LENGUAJE -->
+        <div class="bib-wrap">
+          <div class="bib-sep">
+            <div class="bib-sep-line"></div>
+            <div class="bib-sep-txt">BIBLIOGRAFÍA — REQUISITO 03</div>
+            <div class="bib-sep-line"></div>
+          </div>
+          <div class="bib-links">
+            <a class="bib-a" href="https://docs.python.org/es/3/faq/general.html" target="_blank">
+              <div class="bib-ico">D</div>
+              <div class="bib-txt">
+                <div class="bib-src">Python Docs</div>
+                <div class="bib-ttl">Historia y filosofía general oficial (Edición Hispana)</div>
+                <div class="bib-url">docs.python.org/es/3/faq/general.html</div>
+              </div>
+              <div class="bib-arr">↗</div>
+            </a>
+            <a class="bib-a" href="https://peps.python.org/pep-0020/" target="_blank">
+              <div class="bib-ico">P</div>
+              <div class="bib-txt">
+                <div class="bib-src">Python Enhancement Proposals</div>
+                <div class="bib-ttl">PEP 20 — The Zen of Python (filosofía del lenguaje)</div>
+                <div class="bib-url">peps.python.org/pep-0020</div>
+              </div>
+              <div class="bib-arr">↗</div>
+            </a>
+            <a class="bib-a" href="https://www.tiobe.com/tiobe-index/" target="_blank">
+              <div class="bib-ico">T</div>
+              <div class="bib-txt">
+                <div class="bib-src">TIOBE Index — Referencia mundial</div>
+                <div class="bib-ttl">Python como lenguaje #1 del mundo</div>
+                <div class="bib-url">tiobe.com/tiobe-index</div>
+              </div>
+              <div class="bib-arr">↗</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide" id="slide-s4">
+      <div class="slide-hero purple">
+        <div class="sh-orb sh-orb1"></div>
+        <div class="sh-orb sh-orb2"></div>
+        <div class="sh-inner">
+          <div class="sh-eyebrow">REQUISITO 04</div>
+          <h1 class="sh-title">Sistema de Gestión Institucional</h1>
+          <p class="sh-sub">El proyecto evaluado presenta una consolidación de registros (13 Módulos Funcionales) basado
+            fuertemente en arquitectura clásica por capas independientes.</p>
+        </div>
+      </div>
+
+      <div class="content">
+
+        <div class="card ap">
+          <div class="card-head">Arquitectura del sistema — 3 Capas</div>
+          <p style="font-size:14.5px; margin-bottom:1rem; color:var(--muted);">El sistema abstrae las funcionalidades
+            segmentando su responsabilidad técnica estricta entre vista final, el motor calculador lógico y la
+            persistencia de los registros para asegurar la fácil mantenibilidad.</p>
+
+          <img src="assets/images/architecture.png" alt="Arquitectura de 3 Capas" class="concept-img" />
+
+          <div class="arch" style="margin-top: 1rem;">
+            <div class="arch-box l1">
+              <div class="a-name">1. Presentación (GUI)</div>
+              <div class="a-tech">Tkinter / Qt</div>
+              <div class="a-desc">La interfaz del usuario. Es el panel visual. <strong>Analogía real:</strong> El menú
+                del restaurante impreso para el cliente.</div>
+            </div>
+            <div class="arch-box l2">
+              <div class="a-name">2. Reglas de Lógica</div>
+              <div class="a-tech">Clases Core Python</div>
+              <div class="a-desc">Cálculos, permisos y flujos. El verdadero "programa". <strong>Analogía real:</strong>
+                El chef y personal gestionando el pedido.</div>
+            </div>
+            <div class="arch-box l3">
+              <div class="a-name">3. Persistencia de Datos</div>
+              <div class="a-tech">Motor SQLite Local</div>
+              <div class="a-desc">El almacenamiento sólido final que guarda el trabajo y los informes. <strong>Analogía
+                  real:</strong> La despensa física del restaurante.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULES AND LOGS -->
+        <div class="card">
+          <div class="card-head">Estructuras Contenidas Evaluadas</div>
+          <div class="card-body">
+            <p>El esquema presenta integraciones administrativas de alto valor de control en clubes:</p>
+            <div class="modgrid" style="margin-top:0.8rem;">
+              <div class="modchip">
+                <div class="modname">Registro Total de Conquistadores, Especialidades Acumuladas y Clases</div>
+              </div>
+              <div class="modchip">
+                <div class="modname">Contabilidad Financiera Unificada: Caja, Gastos y Recaudación de Mensualidades
+                </div>
+              </div>
+              <div class="modchip">
+                <div class="modname">Libros Societarios Digitalizados: Actas Formales y Planificación de Eventos
+                  Oficiales</div>
+              </div>
+              <div class="modchip">
+                <div class="modname">Auditoría Institucional Múltiple e Impresión Automatizada de Certificados PDF</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a class="gh-box" href="https://github.com" target="_blank">
+          <div class="gh-icon">G</div>
+          <div>
+            <div class="gh-label">REVISIÓN DOCUMENTADA</div>
+            <div class="gh-name">Sistema Completo (Código Fuentes, Manuales y Binarios)</div>
+            <div class="gh-url">Proyecto sujeto a validación mediante repositorios online controlados por el Evaluador
+              T.</div>
+          </div>
+          <div class="gh-arrow">↗</div>
+        </a>
+
+        <!-- BIBLIOGRAFÍA REQ 4 -->
+        <div class="bib-wrap">
+          <div class="bib-sep">
+            <div class="bib-sep-line"></div>
+            <div class="bib-sep-txt">BIBLIOGRAFÍA — REQUISITO 04</div>
+            <div class="bib-sep-line"></div>
+          </div>
+          <div class="bib-links">
+            <a class="bib-a" href="https://docs.python.org/es/3/library/tkinter.html" target="_blank">
+              <div class="bib-ico">P</div>
+              <div class="bib-txt">
+                <div class="bib-src">Python.org — Documentación oficial</div>
+                <div class="bib-ttl">Tkinter — Interfaz gráfica con Python</div>
+                <div class="bib-url">docs.python.org/es/3/library/tkinter.html</div>
+              </div>
+              <div class="bib-arr">↗</div>
+            </a>
+            <a class="bib-a" href="https://docs.python.org/es/3/library/sqlite3.html" target="_blank">
+              <div class="bib-ico">S</div>
+              <div class="bib-txt">
+                <div class="bib-src">Python.org — Documentación oficial</div>
+                <div class="bib-ttl">sqlite3 — Base de datos ligera integrada</div>
+                <div class="bib-url">docs.python.org/es/3/library/sqlite3.html</div>
+              </div>
+              <div class="bib-arr">↗</div>
+            </a>
+            <a class="bib-a" href="https://www.reportlab.com/docs/reportlab-userguide.pdf" target="_blank">
+              <div class="bib-ico">R</div>
+              <div class="bib-txt">
+                <div class="bib-src">ReportLab — Documentación oficial</div>
+                <div class="bib-ttl">Generación de PDFs con Python</div>
+                <div class="bib-url">reportlab.com/docs/reportlab-userguide.pdf</div>
+              </div>
+              <div class="bib-arr">↗</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="slide" id="slide-s5">
+      <div class="slide-hero coral">
+        <div class="sh-orb sh-orb1"></div>
+        <div class="sh-orb sh-orb2"></div>
+        <div class="sh-inner">
+          <div class="sh-eyebrow">REQUISITO 05</div>
+          <h1 class="sh-title">Teoría y Abstracción de Sistemas</h1>
+          <p class="sh-sub">Conceptos esenciales comparativos. Toca o haz clic sobre cada panel técnico desplegable para
+            revelar definiciones aplicadas a escenarios tangibles.</p>
+        </div>
+      </div>
+
+      <div class="content">
+
+        <div class="card" style="margin-bottom:.5rem;">
+          <div class="card-head">Conceptos Claves: Compiladores contra Intérpretes</div>
+          <p style="font-size:14.5px; color:var(--muted); line-height: 1.6; padding-bottom: 1rem;">La distinción radical
+            radica en el tiempo y el método de traducción del código humano a las piezas mecánicas computacionales. Aquí
+            vemos una gran diferencia reflejada en un gráfico conceptual comparativo entre ambos abordajes históricos.
+          </p>
+
+          <img src="assets/images/compiler_vs_interpreter.png" alt="Compiladores vs Interpretes" class="concept-img" />
+        </div>
+
+        <div class="ccgrid" style="margin-top:1.5rem;">
+          <div class="cc" onclick="tCC(this)">
+            <div class="cc-head">
+              <div class="cc-n">01</div>
+              <div class="cc-name">Código fuente</div>
+              <div class="cc-arr">▶</div>
+            </div>
+            <div class="cc-def">Texto legible. <strong>Ejemplo real:</strong> Una partitura musical escrita por un
+              compositor, lista para ser leída por los músicos pero que aún no "suena" por sí misma.</div>
+          </div>
+          <div class="cc" onclick="tCC(this)">
+            <div class="cc-head">
+              <div class="cc-n">02</div>
+              <div class="cc-name">Código máquina</div>
+              <div class="cc-arr">▶</div>
+            </div>
+            <div class="cc-def">Secuencia de voltaje y cargas operativas puras de una arquitectura determinada de
+              silicio de procesador. <strong>Ejemplo real:</strong> Los hoyos perforados en la cinta matriz que hacen
+              girar físicamente a una antigua caja de música.</div>
+          </div>
+          <div class="cc" onclick="tCC(this)">
+            <div class="cc-head">
+              <div class="cc-n">03</div>
+              <div class="cc-name">Compiladores</div>
+              <div class="cc-arr">▶</div>
+            </div>
+            <div class="cc-def">Sistemas que asimilan y traducen el código entero de antemano arrojando un ejecutable
+              rápido. <strong>Metáfora:</strong> Proceso íntegro y meticuloso de traducción internacional de un libro
+              antes de vender ni siquiera una copia.</div>
+          </div>
+          <div class="cc" onclick="tCC(this)">
+            <div class="cc-head">
+              <div class="cc-n">04</div>
+              <div class="cc-name">Intérpretes</div>
+              <div class="cc-arr">▶</div>
+            </div>
+            <div class="cc-def">Sistemas que "leen al vuelo" un paso a la vez el código fuente. Más lento a nivel
+              máquina. <strong>Metáfora:</strong> Emplear los servicios de un intérprete idiomático en vivo en la ONU.
+            </div>
+          </div>
+          <div class="cc" onclick="tCC(this)">
+            <div class="cc-head">
+              <div class="cc-n">05</div>
+              <div class="cc-name">Prog. lineal</div>
+              <div class="cc-arr">▶</div>
+            </div>
+            <div class="cc-def">Instrucciones ejecutadas secuencialmente, útiles para scripts sencillos. Es el nivel
+              básico para estructurar algoritmos elementales sin bifurcaciones.</div>
+          </div>
+          <div class="cc" onclick="tCC(this)">
+            <div class="cc-head">
+              <div class="cc-n">06</div>
+              <div class="cc-name">Prog. modular</div>
+              <div class="cc-arr">▶</div>
+            </div>
+            <div class="cc-def">Divide el programa en módulos o funciones aisladas con responsabilidades particulares.
+              Fomenta el reusode código.</div>
+          </div>
+          <div class="cc" onclick="tCC(this)">
+            <div class="cc-head">
+              <div class="cc-n">07</div>
+              <div class="cc-name">Prog. estructurada</div>
+              <div class="cc-arr">▶</div>
+            </div>
+            <div class="cc-def">Filosofía que estipula que todo software puede derivarse de la secuencia, elección o
+              bucle eliminando los caóticos saltos lógicos tipo GOTO.</div>
+          </div>
+          <div class="cc" onclick="tCC(this)">
+            <div class="cc-head">
+              <div class="cc-n">08</div>
+              <div class="cc-name">POO (Objetos)</div>
+              <div class="cc-arr">▶</div>
+            </div>
+            <div class="cc-def">Imitar lógicamente moldes físicos y conductuales interactivos dotados de verbos
+              (funcionalidades asociadas al molde). <strong>Ejemplo real:</strong> Modelar una clase tipo Automóvil
+              genérica, donde sus verbos de instanciamiento serían: Acelerar, Frenar, Retroceder.</div>
+          </div>
+          <div class="cc" onclick="tCC(this)">
+            <div class="cc-head">
+              <div class="cc-n">09</div>
+              <div class="cc-name">Estructuras de tipos</div>
+              <div class="cc-arr">▶</div>
+            </div>
+            <div class="cc-def">Sistema que clasifica los datos para determinar qué operaciones son válidas.
+              Clasificando entre números, textos, decimales o banderas lógicas (V/F).</div>
+          </div>
+          <div class="cc" onclick="tCC(this)">
+            <div class="cc-head">
+              <div class="cc-n">10</div>
+              <div class="cc-name">Alto nivel</div>
+              <div class="cc-arr">▶</div>
+            </div>
+            <div class="cc-def">Lenguajes cuya sintaxis está próxima al lenguaje humano, alejados del hardware. Son más
+              fáciles de aprender y abarcan frameworks inmensos como Python, o Ruby.</div>
+          </div>
+          <div class="cc" onclick="tCC(this)">
+            <div class="cc-head">
+              <div class="cc-n">11</div>
+              <div class="cc-name">Medio nivel</div>
+              <div class="cc-arr">▶</div>
+            </div>
+            <div class="cc-def">Abstracción que oscila hacia la máquina, combinando funciones sintácticas amistosas con
+              poder destructivo y directo a la RAM tales como punteros como los vistos en C / C++ .</div>
+          </div>
+          <div class="cc" onclick="tCC(this)">
+            <div class="cc-head">
+              <div class="cc-n">12</div>
+              <div class="cc-name">Bajo nivel</div>
+              <div class="cc-arr">▶</div>
+            </div>
+            <div class="cc-def">Los lenguajes más íntimos al hardware del procesador tales como Assembly. Tienen extrema
+              velocidad pero altísima barrera de entrada y de tiempos de manufacturación pesada de proyectos.</div>
+          </div>
+          <div class="cc" onclick="tCC(this)">
+            <div class="cc-head">
+              <div class="cc-n">13</div>
+              <div class="cc-name">Generaciones</div>
+              <div class="cc-arr">▶</div>
+            </div>
+            <div class="cc-def">Ciclos históricos evolutivos formales: 1ª Binaria · 2ª Ensamblador · 3ª Estructurada de
+              Alto Nivel (Python) · 4ª de Consulta/Matemáticas (SQL) · 5ª de Logica Neuronal.</div>
+          </div>
+          <div class="cc" onclick="tCC(this)">
+            <div class="cc-head">
+              <div class="cc-n">14</div>
+              <div class="cc-name">Leng. compilado</div>
+              <div class="cc-arr">▶</div>
+            </div>
+            <div class="cc-def">Lenguajes que exigen formalmente un sistema generador de empaquetados pesados listos
+              para operar de modo veloz pero en arquitecturas cerradas. e.g. .EXE de C++.</div>
+          </div>
+          <div class="cc" onclick="tCC(this)">
+            <div class="cc-head">
+              <div class="cc-n">15</div>
+              <div class="cc-name">Leng. de script</div>
+              <div class="cc-arr">▶</div>
+            </div>
+            <div class="cc-def">Lenguajes dinámicos muy utilizados para orquestar infraestructuras web o de servidores
+              (Bash, JS) sin compilar o de sintáxis bastante fluida.</div>
+          </div>
+          <div class="cc" onclick="tCC(this)">
+            <div class="cc-head">
+              <div class="cc-n">16</div>
+              <div class="cc-name">Leng. interpretado</div>
+              <div class="cc-arr">▶</div>
+            </div>
+            <div class="cc-def">Se asocian intrísecamente a los lenguajes dinámicos de script donde cada línea es leída
+              por el programa a medida que opera (Python, CMD, Powershell).</div>
+          </div>
+          <div class="cc" onclick="tCC(this)">
+            <div class="cc-head">
+              <div class="cc-n">17</div>
+              <div class="cc-name">Paradigma</div>
+              <div class="cc-arr">▶</div>
+            </div>
+            <div class="cc-def">Enfoque particular de arquitecturas de pensamiento (Programación Orientada a Objetos,
+              Funcional, Declarativa, Iterativa).</div>
+          </div>
+          <div class="cc" onclick="tCC(this)">
+            <div class="cc-head">
+              <div class="cc-n">18</div>
+              <div class="cc-name">Sintaxis Técnica</div>
+              <div class="cc-arr">▶</div>
+            </div>
+            <div class="cc-def">Límites y normas estructurales de ordenamiento e invocado técnico. <strong>Ejemplo
+                real:</strong> Reglas ortográficas fundamentales de puntuación de un idioma. Si no colocas el punto, tu
+              idea es rechazada.</div>
+          </div>
+        </div>
+
+        <!-- BIBLIOGRAFÍA REQ 5 -->
+        <div class="bib-wrap">
+          <div class="bib-sep">
+            <div class="bib-sep-line"></div>
+            <div class="bib-sep-txt">DOCUMENTACIÓN DE REFERENCIA O VALIDACIÓN ALTERNATIVA</div>
+            <div class="bib-sep-line"></div>
+          </div>
+          <div class="bib-links">
+            <a class="bib-a" href="https://cs50.harvard.edu/x/" target="_blank">
+              <div class="bib-ico">C</div>
+              <div class="bib-txt">
+                <div class="bib-src">Harvard University — CS50x Edición Localización Hispanohablante Libre</div>
+                <div class="bib-ttl">Acreditación válida como reemplazo formal opcional ante evaluador técnico</div>
+                <div class="bib-url">cs50.harvard.edu/x</div>
+              </div>
+              <div class="bib-arr">↗</div>
+            </a>
+            <a class="bib-a" href="https://www.freecodecamp.org/espanol/learn/scientific-computing-with-python/"
+              target="_blank">
+              <div class="bib-ico">F</div>
+              <div class="bib-txt">
+                <div class="bib-src">freeCodeCamp — En español, gratuito</div>
+                <div class="bib-ttl">Computación Científica con Python — Certificación gratuita</div>
+                <div class="bib-url">freecodecamp.org/espanol/learn/scientific-computing-with-python</div>
+              </div>
+              <div class="bib-arr">↗</div>
+            </a>
+            <a class="bib-a" href="https://diccionario.raing.es/es/lema/lenguaje-de-programaci%C3%B3n" target="_blank">
+              <div class="bib-ico">R</div>
+              <div class="bib-txt">
+                <div class="bib-src">Real Academia de Ingeniería de España</div>
+                <div class="bib-ttl">Lenguaje de programación — Definición y generaciones</div>
+                <div class="bib-url">diccionario.raing.es</div>
+              </div>
+              <div class="bib-arr">↗</div>
+            </a>
+            <a class="bib-a" href="https://es.wikipedia.org/wiki/Paradigma_de_programaci%C3%B3n" target="_blank">
+              <div class="bib-ico">W</div>
+              <div class="bib-txt">
+                <div class="bib-src">Wikipedia en Español</div>
+                <div class="bib-ttl">Paradigmas y tipos de lenguajes de programación</div>
+                <div class="bib-url">es.wikipedia.org/wiki/Paradigma_de_programación</div>
+              </div>
+              <div class="bib-arr">↗</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
